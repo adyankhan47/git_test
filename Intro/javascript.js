@@ -1,25 +1,27 @@
-function add7(number) {
-    return number + 7
-}
+const container = document.querySelector("#container")
 
-console.log(add7(10))
+const p = document.createElement("p")
+p.style.color = "red"
+p.textContent = "Hey I'm red!"
 
-function multiply(n1, n2) {
-    return n1 * n2
-}
+const h3 = document.createElement("h3")
+h3.style.color = "blue"
+h3.textContent = "I'm a blue h3!"
 
-console.log(multiply(3, 2))
+container.appendChild(p)
+container.appendChild(h3)
 
-function capitalize(string) {
-    return string[0].toUpperCase() + string.slice(1).toLowerCase()
-}
+const div = document.createElement("div")
+div.style.borderStyle = "solid"
+div.style.borderColor = "black"
+div.style.background = "pink"
 
-console.log(capitalize("abcd"))
-console.log(capitalize("ABCD"))
-console.log(capitalize("aBcD"))
+const h1 = document.createElement("h1")
+h1.textContent = "I'm in a div"
 
-function lastLetter(string) {
-    return string.slice(-1)
-}
+const p2 = document.createElement("p")
+p2.textContent = "ME TOO!"
 
-console.log(lastLetter("hello"))
+div.appendChild(h1)
+div.appendChild(p2)
+container.appendChild(div)
