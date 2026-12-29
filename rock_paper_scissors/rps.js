@@ -9,11 +9,6 @@ function getComputerChoice() {
     }
 }
 
-function getHumanChoice() {
-    let choice = prompt("Rock, Paper or Scissors?")
-    return choice.toLowerCase()
-}
-
 let humanScore = 0
 let computerScore = 0
 
@@ -53,22 +48,52 @@ function playRound(humanChoice, computerChoice) {
     }
 }
 
+var humanSelection
 
-function playGame() {
-    var humanSelection
+function playGame() { 
     var computerSelection
-    for(let i = 0; i < 5; i++) {
-        humanSelection = getHumanChoice()
-        computerSelection = getComputerChoice()
-        console.log(playRound(humanSelection, computerSelection))
-    }
-    if (humanScore > computerScore) {
-        return "You win!"
-    } else if (computerScore > humanScore) {
-        return "You lose!"
-    } else {
-        return "Tie!"
+    computerSelection = getComputerChoice()
+    results.textContent = (playRound(humanSelection, computerSelection))
+    mainresults.textContent = `${humanScore} : ${computerScore}`
+    if(humanScore == 5) {
+        mainresults.textContent = `YOU WIN! ${humanScore} : ${computerScore}`
+        computerScore = 0
+        humanScore = 0
+    } else if(computerScore == 5) {
+        mainresults.textContent = `You Lose ${humanScore} : ${computerScore}`
+        computerScore = 0
+        humanScore = 0
     }
 }
 
-console.log(playGame())
+
+const body = document.querySelector("body")
+const rock = document.createElement("button")
+rock.textContent = "Rock"
+const paper = document.createElement("button")
+paper.textContent = "Paper"
+const scissors = document.createElement("button")
+scissors.textContent = "Scissors"
+
+rock.addEventListener("click", () => {
+    humanSelection = "rock"
+    playGame()
+})
+
+paper.addEventListener("click", () => {
+    humanSelection = "paper"
+    playGame()
+})
+
+scissors.addEventListener("click", () => {
+    humanSelection = "scissors"
+    playGame()
+})
+
+const results = document.createElement("div")
+const mainresults = document.createElement("h2")
+body.appendChild(rock)
+body.appendChild(paper)
+body.appendChild(scissors)
+body.appendChild(results)
+body.appendChild(mainresults)
